@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FabPosition
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
-import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
@@ -50,8 +48,9 @@ interface ScaffoldSettings {
  * @param bottomBar bottom bar slot; receives [ScaffoldSettings]. Empty by default.
  * @param snackbarHost snackbar host slot; place a [ScreenSnackbarHost] here. Empty by default.
  * @param floatingActionButton FAB slot; receives [ScaffoldSettings]. Empty by default.
- * @param scrollBehavior coupled to the content via nested scroll and shared with collapsing top bars
- *   through [ScaffoldSettings]; defaults to enter-always. Pass `null` to disable nested-scroll coupling.
+ * @param scrollBehavior defaults to `null`, so the scaffold attaches no top app bar nested-scroll
+ *   connection and the bar stays fixed. Pass a behavior to connect it to content scrolling. The
+ *   same instance is exposed through [ScaffoldSettings] for the top bar.
  * @param contentWindowInsets insets applied to the body. Note that passing this replaces whatever
  *   the app configured app-wide, not just the SDK default; to build on the app's value, start from
  *   `LocalFdKitBaseScaffoldDefaults.current.contentWindowInsets()`.
@@ -77,8 +76,7 @@ interface ScaffoldSettings {
  * @param content screen body, invoked with the [ScaffoldScope] receiver.
  *
  * Slot defaults (FAB position, colors, insets) come from [LocalFdKitBaseScaffoldDefaults]; override
- * them app-wide via [FdkScreenDefaults]. [scrollBehavior] is not part of those defaults — it is
- * created per call site (enter-always) and passed explicitly.
+ * them app-wide via [FdkScreenDefaults]. Configure [scrollBehavior] per screen.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -95,8 +93,7 @@ fun ScreenScope.FdKitBaseScaffold(
     avoidKeyboard: Boolean = LocalFdKitBaseScaffoldDefaults.current.avoidKeyboard,
     hideFabWhenImeVisible: Boolean =
         LocalFdKitBaseScaffoldDefaults.current.hideFabWhenImeVisible,
-    scrollBehavior: TopAppBarScrollBehavior? =
-        TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState()),
+    scrollBehavior: TopAppBarScrollBehavior? = null,
     content: @Composable ScaffoldScope.() -> Unit,
 ) {
     WarnOnConflictingSoftInputMode(avoidKeyboard)

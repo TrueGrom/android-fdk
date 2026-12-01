@@ -643,7 +643,11 @@ Building blocks:
   receiver for `ErrorEffects`/`EventEffects` and `FdKitBaseScaffold`.
 - **`FdKitBaseScaffold`** — Material3 Scaffold wrapper. Slots (`topBar`, `bottomBar`,
   `snackbarHost`, `floatingActionButton`) receive `ScaffoldSettings` exposing the shared
-  `scrollBehavior` so `FdKit*TopBar` presets collapse with content. The body receives a
+  `scrollBehavior`. By default it is `null`, so the top bar stays fixed and the scaffold attaches
+  no top app bar nested-scroll connection. Pass a behavior explicitly to connect the top bar to
+  scrolling. For a collapsible bar that is shown conditionally, pass `null` while it is hidden.
+
+  The body receives a
   `ScaffoldScope` on which the content helpers are callable. `avoidKeyboard` (on by default) pads the
   **body** by the keyboard inset, so a form screen does not need `Modifier.imePadding()` — under
   `enableEdgeToEdge()` the window is never resized for the keyboard, and without it the submit button
