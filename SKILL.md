@@ -14,7 +14,7 @@ description: >
 FdKit is a modular Android SDK (group `io.github.truegrom`, Kotlin packages `grmv.android.fdk.*`)
 that provides a complete vertical slice for feature development: typed error handling,
 cancellation-safe `Result` operators, a builder-based `StateViewModel`, Hilt-wired networking and
-crypto, and slot-based Jetpack Compose screen scaffolding. Your app must be on **minSdk 26** or
+crypto, and slot-based Jetpack Compose screen scaffolding. Your app must be on **minSdk 24** or
 higher, compile against **JVM target 17**, and use Hilt and Compose (Material3).
 
 ## 1. Installation
@@ -47,6 +47,23 @@ Artifacts bring their own dependencies transitively — declare only the ones wh
 directly (`screen`, for instance, already pulls in `state` and `ui-kit`).
 
 ## 2. One-time app setup
+
+### Core library desugaring
+
+Enable core library desugaring in the application module. This supplies the `java.time` APIs
+used by FdKit on Android 7.0 and 7.1.
+
+```kotlin
+android {
+    compileOptions {
+        isCoreLibraryDesugaringEnabled = true
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+}
+```
 
 ### Logging
 
@@ -657,7 +674,7 @@ Building blocks:
   `bottomBar` and the FAB stay behind the keyboard, `ScreenSnackbarHost` pads itself and rides above
   it regardless of the flag, and `ModalBottomSheet`/dialog content is a separate composition. Turn it
   off per screen (`avoidKeyboard = false`) or app-wide via `baseScaffoldDefaults` (see above). On
-  API 26-29 the app manifest still needs `android:windowSoftInputMode="adjustResize"` for the inset
+  API 24-29 the app manifest still needs `android:windowSoftInputMode="adjustResize"` for the inset
   to be reported at all; `adjustPan` breaks it on every API level. Neither is enforceable from the
   SDK.
 

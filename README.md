@@ -10,7 +10,7 @@ Docs and agent skill: [truegrom.github.io](https://truegrom.github.io/)
 
 - **Group:** `io.github.truegrom`
 - **Java / Kotlin JVM target:** 17
-- **minSdk:** 26
+- **minSdk:** 24
 
 ## Modules
 
@@ -129,11 +129,13 @@ Your app must meet these to build against FdKit:
 
 | Requirement             | Value       | Notes                                              |
 |-------------------------|-------------|----------------------------------------------------|
-| `minSdk`                | **26+**     | modules are built with minSdk 26                   |
+| `minSdk`                | **24+**     | Android 7.0 or later                               |
 | `compileSdk`            | **37+**     | AAR metadata declares `minCompileSdk = 37`         |
-| Core library desugaring | **enabled** | modules are built with desugaring enabled          |
+| Core library desugaring | **enabled** | enable it in the application module                |
 | Java / Kotlin target    | **17+**     | modules ship Java 17 bytecode                      |
 | Kotlin                  | **2.2+**    | modules are compiled with Kotlin 2.3               |
+
+[Core library desugaring setup](SKILL.md#core-library-desugaring)
 
 Module-specific:
 - `crypto`, `network`, `repository`, `viewmodel`, `screen` provide their bindings via **Hilt**.

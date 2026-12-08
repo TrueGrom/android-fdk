@@ -56,7 +56,7 @@ import grmv.android.fdk.screen.topbars.TopBarDefaults
  *   own always-on padding, not through this flag. It shrinks the body's viewport rather than
  *   scrolling it, so it
  *   serves a *scrolling* or bottom-anchored body; a static body taller than what is left still
- *   overflows. The inset animates in step with the keyboard from API 30; on API 26-29 it is reported
+ *   overflows. The inset animates in step with the keyboard from API 30; on API 24-29 it is reported
  *   only under a resizing window, so `android:windowSoftInputMode="adjustResize"` is still needed
  *   there, and `adjustPan` breaks this everywhere — which the SDK cannot enforce, only report: a
  *   debuggable build logs a warning through `FdkLog` when it finds a declared `adjustPan`.
